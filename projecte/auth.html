@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login — Futbol Quiz</title>
+  <style>
+    :root{
+      --bg0:#070A12; --bg1:#0B1224;
+      --text:#EAF0FF; --muted:rgba(234,240,255,.72);
+      --line:rgba(234,240,255,.10);
+      --cyan:#22D3EE; --green:#34D399; --gold:#FBBF24; --pink:#FB7185;
+      --shadow: 0 22px 70px rgba(0,0,0,.55);
+      --r:18px; --max:520px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 10% -10%, rgba(34,211,238,.18), transparent 60%),
+        radial-gradient(850px 480px at 95% 0%, rgba(251,191,36,.10), transparent 60%),
+        radial-gradient(900px 520px at 50% 110%, rgba(52,211,153,.12), transparent 65%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+      display:grid;
+      place-items:center;
+      padding:22px 16px;
+    }
+    body::before{
+      content:""; position:fixed; inset:0;
+      background:
+        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+      background-size: 44px 44px;
+      opacity:.22;
+      mask-image: radial-gradient(60% 50% at 50% 30%, #000 55%, transparent 100%);
+      pointer-events:none;
+    }
+
+    .card{
+      width:min(100%, var(--max));
+      border-radius:22px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      animation: in .55s ease both;
+      position:relative;
+    }
+    @keyframes in{from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)}}
+
+    .head{
+      padding:18px 18px 14px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      background:
+        radial-gradient(900px 260px at 15% 0%, rgba(34,211,238,.20), transparent 60%),
+        radial-gradient(900px 260px at 85% 0%, rgba(251,191,36,.12), transparent 60%);
+    }
+    .brand{display:flex;align-items:center;gap:12px;font-weight:1000;letter-spacing:.2px}
+    .logo{
+      width:44px;height:44px;border-radius:16px;
+      display:grid;place-items:center;
+      background: rgba(34,211,238,.12);
+      border:1px solid rgba(34,211,238,.28);
+      box-shadow: 0 0 0 7px rgba(34,211,238,.06);
+      font-size:18px;
+    }
+    .subtitle{margin:10px 0 0;color:var(--muted);font-weight:750}
+
+    .tabs{display:flex;gap:10px;padding:14px 18px 0}
+    .tab{
+      flex:1;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      font-weight:1000;
+      cursor:pointer;
+      transition: transform .16s ease, filter .16s ease, border-color .16s ease;
+      text-align:center;
+    }
+    .tab.active{
+      background: linear-gradient(90deg, rgba(34,211,238,.18), rgba(52,211,153,.14));
+      border-color: rgba(34,211,238,.22);
+    }
+
+    .body{padding:14px 18px 18px}
+    .grid{display:grid;gap:10px}
+    label{font-weight:900;font-size:12px;color:rgba(234,240,255,.88)}
+    input{
+      width:100%;
+      padding:12px 12px;
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      color:var(--text);
+      font-weight:750;
+      outline:none;
+    }
+    input:focus{border-color: rgba(96,165,250,.35); box-shadow: 0 0 0 5px rgba(96,165,250,.10);}
+    .row{display:grid;gap:6px}
+
+    .btn{
+      margin-top:10px;
+      width:100%;
+      border:0;
+      padding:12px 14px;
+      border-radius:18px;
+      font-weight:1000;
+      letter-spacing:.2px;
+      cursor:pointer;
+      background: linear-gradient(90deg, rgba(34,211,238,.95), rgba(52,211,153,.95));
+      color:#061018;
+      transition: transform .14s ease, filter .14s ease;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn:hover{filter:brightness(1.03)}
+    .hint{margin-top:10px;color:var(--muted);font-weight:750;font-size:12px;text-align:center}
+    .err{
+      display:none;
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid rgba(251,113,133,.35);
+      background: rgba(251,113,133,.10);
+      color: rgba(255,220,225,.95);
+      font-weight:800;
+      font-size:13px;
+    }
+    .smallLink{
+      margin-top:10px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      color:rgba(234,240,255,.85);
+      font-weight:850;
+      font-size:12px;
+    }
+    .smallLink a{opacity:.9}
+    .smallLink a:hover{opacity:1}
+  </style>
+</head>
+<body>
+
+<section class="card" role="main">
+  <div class="head">
+    <div class="brand">
+      <div class="logo">⚽</div>
+      <div>
+        Futbol Quiz
+        <div class="subtitle">Accedeix o crea compte per començar</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" id="tabLogin" type="button">Login</button>
+    <button class="tab" id="tabRegister" type="button">Register</button>
+  </div>
+
+  <div class="body">
+    <div class="err" id="errBox"></div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm" class="grid" autocomplete="on">
+      <div class="row">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" required placeholder="ex: marc@gmail.com" />
+      </div>
+
+      <div class="row">
+        <label for="loginPass">Contrasenya</label>
+        <input id="loginPass" type="password" required placeholder="••••••••" />
+      </div>
+
+      <button class="btn" type="submit">Entrar</button>
+      <div class="hint">Tip: si no tens compte, fes Register.</div>
+    </form>
+
+    <!-- REGISTER FORM -->
+    <form id="registerForm" class="grid" style="display:none" autocomplete="on">
+      <div class="row">
+        <label for="regUser">Nom d’usuari</label>
+        <input id="regUser" type="text" required placeholder="ex: MarcR" />
+      </div>
+
+      <div class="row">
+        <label for="regEmail">Email</label>
+        <input id="regEmail" type="email" required placeholder="ex: marc@gmail.com" />
+      </div>
+
+      <div class="row">
+        <label for="regPass">Contrasenya</label>
+        <input id="regPass" type="password" required placeholder="mínim 4 caràcters" minlength="4" />
+      </div>
+
+      <button class="btn" type="submit">Crear compte</button>
+      <div class="hint">Es guarda només en aquest navegador (localStorage).</div>
+    </form>
+
+    <div class="smallLink">
+      <a href="./index.html" onclick="return false;">(Accés bloquejat fins login)</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const AUTH_KEY = "fq_auth_v1";
+  const USERS_KEY = "fq_users_v1"; // llista de comptes en aquest navegador
+
+  const params = new URLSearchParams(location.search);
+  const next = params.get("next") || "index.html";
+
+  // si ja està loguejat, envia directament
+  try{
+    const already = JSON.parse(localStorage.getItem(AUTH_KEY) || "null");
+    if (already) location.replace("./" + next);
+  }catch{}
+
+  const tabLogin = document.getElementById("tabLogin");
+  const tabRegister = document.getElementById("tabRegister");
+  const loginForm = document.getElementById("loginForm");
+  const registerForm = document.getElementById("registerForm");
+  const errBox = document.getElementById("errBox");
+
+  function showError(msg){
+    errBox.textContent = msg;
+    errBox.style.display = "block";
+  }
+  function clearError(){
+    errBox.style.display = "none";
+    errBox.textContent = "";
+  }
+
+  function getUsers(){
+    try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
+    catch { return []; }
+  }
+  function saveUsers(users){
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  }
+
+  tabLogin.addEventListener("click", ()=>{
+    clearError();
+    tabLogin.classList.add("active");
+    tabRegister.classList.remove("active");
+    loginForm.style.display = "grid";
+    registerForm.style.display = "none";
+  });
+
+  tabRegister.addEventListener("click", ()=>{
+    clearError();
+    tabRegister.classList.add("active");
+    tabLogin.classList.remove("active");
+    registerForm.style.display = "grid";
+    loginForm.style.display = "none";
+  });
+
+  loginForm.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    clearError();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const pass  = document.getElementById("loginPass").value;
+
+    const users = getUsers();
+    const found = users.find(u => u.email === email);
+
+    if (!found) return showError("Aquest email no existeix. Fes Register.");
+    if (found.password !== pass) return showError("Contrasenya incorrecta.");
+
+    // set sessió
+    const session = {
+      username: found.username,
+      email: found.email,
+      points: typeof found.points === "number" ? found.points : 1250
+    };
+    localStorage.setItem(AUTH_KEY, JSON.stringify(session));
+
+    location.replace("./" + next);
+  });
+
+  registerForm.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    clearError();
+
+    const username = document.getElementById("regUser").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const pass = document.getElementById("regPass").value;
+
+    if (username.length < 2) return showError("Nom d’usuari massa curt.");
+    if (pass.length < 4) return showError("La contrasenya ha de tenir mínim 4 caràcters.");
+
+    const users = getUsers();
+    if (users.some(u => u.email === email)) return showError("Aquest email ja està registrat.");
+
+    const newUser = { username, email, password: pass, points: 1250 };
+    users.push(newUser);
+    saveUsers(users);
+
+    // set sessió
+    localStorage.setItem(AUTH_KEY, JSON.stringify({ username, email, points: 1250 }));
+
+    location.replace("./" + next);
+  });
+</script>
+</body>
+</html>

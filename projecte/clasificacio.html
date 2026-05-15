@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classificació - Futbol Quiz</title>
+    <style>
+        :root {
+            --bg-body: #f8f9fa;
+            --white: #ffffff;
+            --gold: #f39c12;
+            --silver: #95a5a6;
+            --bronze: #d35400;
+            --primary-blue: #1a237e;
+            --footer-gradient: linear-gradient(135deg, #1a237e 0%, #006064 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-body);
+            margin: 0;
+            padding: 40px 0 0 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Contenidor de Classificació --- */
+        .ranking-container {
+            background: var(--white);
+            width: 90%;
+            max-width: 800px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 60px;
+        }
+
+        h2 {
+            margin-top: 0;
+            font-size: 1.4rem;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .ranking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* --- Files del Rànquing --- */
+        .rank-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .rank-number {
+            font-weight: bold;
+            font-size: 1.2rem;
+            width: 40px;
+        }
+
+        .user-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 2px solid white;
+        }
+
+        .user-details {
+            flex-grow: 1;
+        }
+
+        .user-name {
+            display: block;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .user-rank-title {
+            font-size: 0.75rem;
+            color: #777;
+        }
+
+        .points {
+            font-weight: bold;
+            color: var(--gold);
+        }
+
+        /* Estils específics per posició */
+        .first { 
+            background: linear-gradient(90deg, #fff9e6 0%, #ffffff 100%);
+            border-left: 5px solid var(--gold); 
+        }
+        .first .rank-number { color: var(--gold); }
+
+        .second { 
+            background: #f4f6f7;
+            border-left: 5px solid var(--silver); 
+        }
+        .second .rank-number { color: var(--silver); }
+        .second .points { color: #555; }
+
+        .third { 
+            background: linear-gradient(90deg, #fffcf5 0%, #ffffff 100%);
+            border-left: 5px solid var(--gold); /* Manté el groc segons la imatge */
+        }
+        .third .rank-number { color: var(--gold); }
+
+        /* --- Botó Veure Completa --- */
+        .btn-view-all {
+            display: block;
+            margin: 30px auto 0;
+            padding: 12px 25px;
+            background-color: #283593;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-view-all:hover { background-color: #1a237e; }
+
+        /* --- Footer --- */
+        footer {
+            width: 100%;
+            background: var(--footer-gradient);
+            padding: 40px 0;
+            color: white;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 25px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        .footer-links a:hover { text-decoration: underline; }
+
+    </style>
+</head>
+<body>
+
+    <div class="ranking-container">
+        <h2>Classificació Mundial</h2>
+        
+        <div class="ranking-list">
+            <div class="rank-item first">
+                <div class="rank-number">#1</div>
+                <img src="https://via.placeholder.com/100" alt="Anna" class="user-img">
+                <div class="user-details">
+                    <span class="user-name">Anna García</span>
+                    <span class="user-rank-title">Mestre Legend</span>
+                </div>
+                <div class="points">2,890 pts</div>
+            </div>
+
+            <div class="rank-item second">
+                <div class="rank-number">#2</div>
+                <div class="user-details" style="margin-left: 60px;"> <span class="user-name">Jordi López</span>
+                    <span class="user-rank-title">Expert Avançat</span>
+                </div>
+                <div class="points">2,650 pts</div>
+            </div>
+
+            <div class="rank-item third">
+                <div class="rank-number">#3</div>
+                <div class="user-details" style="margin-left: 60px;">
+                    <span class="user-name">Pere Martínez</span>
+                    <span class="user-rank-title">Expert</span>
+                </div>
+                <div class="points">2,420 pts</div>
+            </div>
+        </div>
+
+        <button class="btn-view-all">Veure Classificació Completa</button>
+    </div>
+
+    <footer>
+        <div class="footer-logo">
+            <span style="background:white; color:#1a237e; border-radius:50%; width:30px; height:30px; display:flex; align-items:center; justify-content:center; font-size:1rem;">⚽</span>
+            Futbol Quiz
+        </div>
+        <p class="footer-text">El millor joc de futbol per als veritables aficionats</p>
+        <div class="footer-links">
+            <a href="#">Política de Privacitat</a>
+            <a href="#">Termes d'Ús</a>
+            <a href="#">Contacte</a>
+        </div>
+    </footer>
+
+</body>
+</html>

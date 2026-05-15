@@ -1,0 +1,815 @@
+{
+  "nivell1": [
+    {
+      "id": 101,
+      "q": "Quin club té aquest escut?",
+      "resposta": "FC Barcelona",
+      "opcions": ["FC Barcelona", "Espanyol", "Valencia CF", "Atlético de Madrid"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
+      "kit": { "c1": "#A50044", "c2": "#004D98", "tipus": "stripes-v" }
+    },
+    {
+      "id": 102,
+      "q": "A qui pertany aquest escut reial?",
+      "resposta": "Real Madrid CF",
+      "opcions": ["Real Madrid CF", "Real Betis", "Real Sociedad", "Valencia CF"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
+      "kit": { "c1": "#FFFFFF", "c2": "#FEBE10", "tipus": "solid" }
+    },
+    {
+      "id": 103,
+      "q": "Identifica aquest club anglès",
+      "resposta": "Manchester United",
+      "opcions": ["Arsenal", "Liverpool", "Manchester United", "Aston Villa"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg",
+      "kit": { "c1": "#DA291C", "c2": "#FBE122", "tipus": "solid" }
+    },
+    {
+      "id": 104,
+      "q": "Quin club porta l'ocell Liver?",
+      "resposta": "Liverpool FC",
+      "opcions": ["Liverpool FC", "Everton", "Newcastle", "West Ham"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
+      "kit": { "c1": "#C8102E", "c2": "#00B2A9", "tipus": "solid" }
+    },
+    {
+      "id": 105,
+      "q": "El Rekordmeister d'Alemanya",
+      "resposta": "Bayern Munich",
+      "opcions": ["Bayern Munich", "Borussia Dortmund", "Bayer Leverkusen", "RB Leipzig"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282002%E2%80%932017%29.svg",
+      "kit": { "c1": "#DC052D", "c2": "#0066B2", "tipus": "solid" }
+    },
+    {
+      "id": 106,
+      "q": "Quin club és dels Citizens?",
+      "resposta": "Manchester City",
+      "opcions": ["Manchester City", "Leicester City", "Chelsea", "Tottenham"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
+      "kit": { "c1": "#6CABDD", "c2": "#1C2C5B", "tipus": "solid" }
+    },
+    {
+      "id": 107,
+      "q": "El club dels Blues de Londres",
+      "resposta": "Chelsea FC",
+      "opcions": ["Chelsea FC", "Arsenal", "Brentford", "Fulham"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg",
+      "kit": { "c1": "#034694", "c2": "#FFFFFF", "tipus": "solid" }
+    },
+    {
+      "id": 108,
+      "q": "Identifica els Gunners",
+      "resposta": "Arsenal FC",
+      "opcions": ["Arsenal FC", "Nottingham Forest", "Sheffield United", "Crystal Palace"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
+      "kit": { "c1": "#EF0107", "c2": "#FFFFFF", "tipus": "solid" }
+    },
+    {
+      "id": 109,
+      "q": "El club de Torí amb franges verticals",
+      "resposta": "Juventus FC",
+      "opcions": ["Juventus FC", "Torino FC", "AC Milan", "Fiorentina"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/1/15/Juventus_FC_2017_icon_%28black%29.svg",
+      "kit": { "c1": "#000000", "c2": "#FFFFFF", "tipus": "stripes-v" }
+    },
+    {
+      "id": 110,
+      "q": "El gran club parisenc",
+      "resposta": "Paris Saint-Germain",
+      "opcions": ["Paris Saint-Germain", "Olympique Lyon", "Marseille", "Monaco"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg",
+      "kit": { "c1": "#004170", "c2": "#DA291C", "tipus": "stripes-v" }
+    },
+    {
+      "id": 111,
+      "q": "El Diavolo de Milà",
+      "resposta": "AC Milan",
+      "opcions": ["AC Milan", "Inter Milan", "Napoli", "Lazio"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg",
+      "kit": { "c1": "#FB090B", "c2": "#000000", "tipus": "stripes-v" }
+    },
+    {
+      "id": 112,
+      "q": "El Nerazzurri de Milà",
+      "resposta": "Inter Milan",
+      "opcions": ["Inter Milan", "AC Milan", "Atalanta", "Sampdoria"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg",
+      "kit": { "c1": "#0D21A1", "c2": "#000000", "tipus": "stripes-v" }
+    },
+    {
+      "id": 113,
+      "q": "El Colchonero de Madrid",
+      "resposta": "Atlético de Madrid",
+      "opcions": ["Atlético de Madrid", "Getafe CF", "Rayo Vallecano", "Osasuna"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/f/f4/Atletico_Madrid_2017_logo.svg",
+      "kit": { "c1": "#CB3524", "c2": "#FFFFFF", "tipus": "stripes-v" }
+    },
+    {
+      "id": 114,
+      "q": "El BVB alemany de groc i negre",
+      "resposta": "Borussia Dortmund",
+      "opcions": ["Borussia Dortmund", "Bayern Munich", "Schalke 04", "Wolfsburg"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg",
+      "kit": { "c1": "#FDE100", "c2": "#000000", "tipus": "solid" }
+    },
+    {
+      "id": 115,
+      "q": "El club d'Amsterdam amb la A",
+      "resposta": "AFC Ajax",
+      "opcions": ["AFC Ajax", "Feyenoord", "PSV Eindhoven", "AZ Alkmaar"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/7/79/Ajax_Amsterdam.svg",
+      "kit": { "c1": "#CC0000", "c2": "#FFFFFF", "tipus": "stripes-v" }
+    },
+    {
+      "id": 116,
+      "q": "El Dragão portuguès",
+      "resposta": "FC Porto",
+      "opcions": ["FC Porto", "Benfica", "Sporting CP", "Braga"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/1/13/FC_Porto.svg",
+      "kit": { "c1": "#003DA5", "c2": "#FFFFFF", "tipus": "stripes-h" }
+    },
+    {
+      "id": 117,
+      "q": "L'Àguila de Lisboa",
+      "resposta": "SL Benfica",
+      "opcions": ["SL Benfica", "Sporting CP", "FC Porto", "Vitória SC"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/f/fb/SL_Benfica_logo.svg",
+      "kit": { "c1": "#FF0000", "c2": "#FFFFFF", "tipus": "solid" }
+    },
+    {
+      "id": 118,
+      "q": "Els Spurs de North London",
+      "resposta": "Tottenham Hotspur",
+      "opcions": ["Tottenham Hotspur", "Arsenal", "West Ham", "Crystal Palace"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg",
+      "kit": { "c1": "#FFFFFF", "c2": "#132257", "tipus": "solid" }
+    },
+    {
+      "id": 119,
+      "q": "El club de Sevilla amb la S",
+      "resposta": "Sevilla FC",
+      "opcions": ["Sevilla FC", "Real Betis", "Villarreal", "Espanyol"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg",
+      "kit": { "c1": "#FFFFFF", "c2": "#CB3524", "tipus": "solid" }
+    },
+    {
+      "id": 120,
+      "q": "El Napoli del sud d'Itàlia",
+      "resposta": "SSC Napoli",
+      "opcions": ["SSC Napoli", "Lazio", "Roma", "Fiorentina"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/2/2d/SSC_Napoli_2020_badge.svg",
+      "kit": { "c1": "#0067B1", "c2": "#FFFFFF", "tipus": "solid" }
+    },
+    {
+      "id": 121,
+      "q": "El club de Glasgow en verd",
+      "resposta": "Celtic FC",
+      "opcions": ["Celtic FC", "Rangers FC", "Hearts", "Hibernian"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/b/b2/Celtic_FC.svg",
+      "kit": { "c1": "#16A34A", "c2": "#FFFFFF", "tipus": "stripes-v" }
+    },
+    {
+      "id": 122,
+      "q": "El Submarino Amarillo",
+      "resposta": "Villarreal CF",
+      "opcions": ["Villarreal CF", "Las Palmas", "Cádiz CF", "Málaga"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/b/b9/Villarreal_CF_logo-en.svg",
+      "kit": { "c1": "#FFD700", "c2": "#009FE3", "tipus": "solid" }
+    },
+    {
+      "id": 123,
+      "q": "El Bayer del Leverkusen",
+      "resposta": "Bayer Leverkusen",
+      "opcions": ["Bayer Leverkusen", "Bayern Munich", "Borussia M'gladbach", "Mainz 05"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg",
+      "kit": { "c1": "#E32221", "c2": "#000000", "tipus": "solid" }
+    },
+    {
+      "id": 124,
+      "q": "La Lupa de Roma",
+      "resposta": "AS Roma",
+      "opcions": ["AS Roma", "Lazio", "Inter Milan", "Torino"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/f/f7/AS_Roma_logo_%282013%29.svg",
+      "kit": { "c1": "#8B0000", "c2": "#F7C200", "tipus": "solid" }
+    },
+    {
+      "id": 125,
+      "q": "El Barça rival de Barcelona",
+      "resposta": "RCD Espanyol",
+      "opcions": ["RCD Espanyol", "FC Barcelona", "Valencia CF", "Girona FC"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/8/88/Espanyol.svg",
+      "kit": { "c1": "#004B9D", "c2": "#FFFFFF", "tipus": "stripes-v" }
+    },
+    {
+      "id": 126,
+      "q": "El Real Betis de Sevilla",
+      "resposta": "Real Betis",
+      "opcions": ["Real Betis", "Sevilla FC", "Córdoba CF", "Recreativo"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/1/13/Real_betis_logo.svg",
+      "kit": { "c1": "#00A650", "c2": "#FFFFFF", "tipus": "stripes-v" }
+    },
+    {
+      "id": 127,
+      "q": "L'àliga del Lazio",
+      "resposta": "SS Lazio",
+      "opcions": ["SS Lazio", "AS Roma", "Napoli", "Atalanta"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/d/d4/SS_Lazio_Badge.svg",
+      "kit": { "c1": "#87CEEB", "c2": "#FFFFFF", "tipus": "solid" }
+    },
+    {
+      "id": 128,
+      "q": "El PSV d'Eindhoven",
+      "resposta": "PSV Eindhoven",
+      "opcions": ["PSV Eindhoven", "AFC Ajax", "AZ Alkmaar", "Feyenoord"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/0/05/PSV_Eindhoven.svg",
+      "kit": { "c1": "#CC0000", "c2": "#FFFFFF", "tipus": "stripes-v" }
+    },
+    {
+      "id": 129,
+      "q": "El Fenerbahçe d'Istanbul",
+      "resposta": "Fenerbahçe SK",
+      "opcions": ["Fenerbahçe SK", "Galatasaray", "Beşiktaş", "Trabzonspor"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/b/b1/Fenerbah%C3%A7e_SK.svg",
+      "kit": { "c1": "#003366", "c2": "#FFC500", "tipus": "stripes-h" }
+    },
+    {
+      "id": 130,
+      "q": "El Galatasaray d'Istanbul",
+      "resposta": "Galatasaray SK",
+      "opcions": ["Galatasaray SK", "Fenerbahçe SK", "Beşiktaş JK", "Başakşehir FK"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/4/44/Galatasaray_crest.svg",
+      "kit": { "c1": "#CC0000", "c2": "#F0A500", "tipus": "stripes-h" }
+    }
+  ],
+
+  "nivell2": [
+    {
+      "id": 201,
+      "q": "Quin jugador és considerat el millor de la història?",
+      "resposta": "Lionel Messi",
+      "opcions": ["Cristiano Ronaldo", "Lionel Messi", "Pelé", "Diego Maradona"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+      "tipus": "jugador"
+    },
+    {
+      "id": 202,
+      "q": "On juga el FC Barcelona?",
+      "resposta": "Estadi Olímpic Lluís Companys",
+      "opcions": ["Camp Nou", "Estadi Olímpic Lluís Companys", "Bernabéu", "Wanda Metropolitano"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Estadi_Ol%C3%ADmpic_Llu%C3%ADs_Companys_-_02.jpg/1280px-Estadi_Ol%C3%ADmpic_Llu%C3%ADs_Companys_-_02.jpg",
+      "tipus": "estadi",
+      "nota": "El Camp Nou estava en obres el 2024-25, jugaven a l'Olímpic"
+    },
+    {
+      "id": 203,
+      "q": "Qui va marcar el gol de la mà de Déu?",
+      "resposta": "Diego Maradona",
+      "opcions": ["Pelé", "Zinedine Zidane", "Diego Maradona", "Johan Cruyff"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Maradona-Mundial86.jpg",
+      "tipus": "jugador"
+    },
+    {
+      "id": 204,
+      "q": "En quin estadi juga el Real Madrid?",
+      "resposta": "Estadio Santiago Bernabéu",
+      "opcions": ["Wanda Metropolitano", "Estadio Santiago Bernabéu", "Camp Nou", "Cívitas Metropolitano"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Estadio_Santiago_Bernab%C3%A9u_2016.jpg/1280px-Estadio_Santiago_Bernab%C3%A9u_2016.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 205,
+      "q": "Quin jugador va guanyar 5 Pilotes d'Or seguides (2015–2019)?",
+      "resposta": "Lionel Messi",
+      "opcions": ["Cristiano Ronaldo", "Luka Modrić", "Lionel Messi", "Neymar Jr."],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+      "tipus": "jugador"
+    },
+    {
+      "id": 206,
+      "q": "El camp de Dortmund es diu...",
+      "resposta": "Signal Iduna Park",
+      "opcions": ["Allianz Arena", "Signal Iduna Park", "Volksparkstadion", "Deutsche Bank Park"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Signal-Iduna-Park-2013.jpg/1280px-Signal-Iduna-Park-2013.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 207,
+      "q": "Qui va marcar 92 gols en un any (2012)?",
+      "resposta": "Lionel Messi",
+      "opcions": ["Cristiano Ronaldo", "Lionel Messi", "Radamel Falcao", "Robert Lewandowski"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+      "tipus": "jugador"
+    },
+    {
+      "id": 208,
+      "q": "On juga el Bayern de Munich?",
+      "resposta": "Allianz Arena",
+      "opcions": ["Signal Iduna Park", "Red Bull Arena", "Allianz Arena", "Mercedes-Benz Arena"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Allianz_Arena_06.jpg/1280px-Allianz_Arena_06.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 209,
+      "q": "L'estadi del Manchester United",
+      "resposta": "Old Trafford",
+      "opcions": ["Etihad Stadium", "Old Trafford", "Anfield", "Stamford Bridge"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Old_Trafford_inside_20060726_1.jpg/1280px-Old_Trafford_inside_20060726_1.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 210,
+      "q": "L'estadi del Liverpool",
+      "resposta": "Anfield",
+      "opcions": ["Goodison Park", "Anfield", "Villa Park", "Tottenham Hotspur Stadium"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Anfield_from_the_Spion_Kop.jpg/1280px-Anfield_from_the_Spion_Kop.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 211,
+      "q": "Qui és el màxim golejador de la Champions League?",
+      "resposta": "Cristiano Ronaldo",
+      "opcions": ["Lionel Messi", "Raúl González", "Cristiano Ronaldo", "Robert Lewandowski"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg",
+      "tipus": "jugador"
+    },
+    {
+      "id": 212,
+      "q": "L'estadi de l'Atlètic de Madrid",
+      "resposta": "Estadio Metropolitano",
+      "opcions": ["Vicente Calderón", "Estadio Metropolitano", "Estadio de la Cerámica", "Ramón Sánchez-Pizjuán"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Wanda_Metropolitano_2019.jpg/1280px-Wanda_Metropolitano_2019.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 213,
+      "q": "Quin jugador es va fer famós pel dribbling 'La Croqueta'?",
+      "resposta": "Andrés Iniesta",
+      "opcions": ["Xavi Hernández", "Andrés Iniesta", "David Silva", "Thiago Alcântara"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Andres_iniesta_2012.jpg/800px-Andres_iniesta_2012.jpg",
+      "tipus": "jugador"
+    },
+    {
+      "id": 214,
+      "q": "L'estadi del Chelsea FC",
+      "resposta": "Stamford Bridge",
+      "opcions": ["Craven Cottage", "Stamford Bridge", "Selhurst Park", "Brentford Community Stadium"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Stamford_Bridge_201617.jpg/1280px-Stamford_Bridge_201617.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 215,
+      "q": "Qui va guanyar el Mundial 2022?",
+      "resposta": "Argentina",
+      "opcions": ["França", "Argentina", "Brasil", "Croàcia"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/24701-nature-natural-beauty.jpg/1280px-24701-nature-natural-beauty.jpg",
+      "tipus": "trivia",
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg"
+    },
+    {
+      "id": 216,
+      "q": "En quin estadi es va jugar la final de l'Euro 2024?",
+      "resposta": "Olympiastadion Berlin",
+      "opcions": ["Allianz Arena", "Olympiastadion Berlin", "Signal Iduna Park", "Volksparkstadion"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Olympiastadion_Berlin.jpg/1280px-Olympiastadion_Berlin.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 217,
+      "q": "L'estadi del Manchester City",
+      "resposta": "Etihad Stadium",
+      "opcions": ["Old Trafford", "Etihad Stadium", "Elland Road", "Bramall Lane"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Etihad_Stadium_2018.jpg/1280px-Etihad_Stadium_2018.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 218,
+      "q": "Quin país té més títols mundials (5)?",
+      "resposta": "Brasil",
+      "opcions": ["Alemanya", "Argentina", "Brasil", "Itàlia"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/0/05/Flag_of_Brazil.svg",
+      "tipus": "trivia"
+    },
+    {
+      "id": 219,
+      "q": "Qui va guanyar el Ballon d'Or 2024?",
+      "resposta": "Rodri",
+      "opcions": ["Vinicius Jr.", "Jude Bellingham", "Erling Haaland", "Rodri"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
+      "tipus": "trivia"
+    },
+    {
+      "id": 220,
+      "q": "L'estadi de la Juventus de Torí",
+      "resposta": "Allianz Stadium",
+      "opcions": ["Giuseppe Meazza", "Olimpico di Torino", "Allianz Stadium", "Diego Armando Maradona"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Juventus_Stadium_-_2013.jpg/1280px-Juventus_Stadium_-_2013.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 221,
+      "q": "Quin jugador té el rècord de la Premier League en gols en una temporada (36)?",
+      "resposta": "Erling Haaland",
+      "opcions": ["Harry Kane", "Mo Salah", "Erling Haaland", "Andrew Cole"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg",
+      "tipus": "jugador"
+    },
+    {
+      "id": 222,
+      "q": "L'estadi del PSG",
+      "resposta": "Parc des Princes",
+      "opcions": ["Stade de France", "Parc des Princes", "Vélodrome", "Groupama Stadium"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Parc_des_Princes_-_PSG_vs_LOSC_%28Ligue_1%29.jpg/1280px-Parc_des_Princes_-_PSG_vs_LOSC_%28Ligue_1%29.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 223,
+      "q": "Qui és el jugador amb més títols de Champions (6)?",
+      "resposta": "Cristiano Ronaldo",
+      "opcions": ["Karim Benzema", "Sergio Ramos", "Cristiano Ronaldo", "Luka Modrić"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg",
+      "tipus": "jugador"
+    },
+    {
+      "id": 224,
+      "q": "Quin estadi té la major capacitat del món?",
+      "resposta": "Rungrado 1st of May Stadium",
+      "opcions": ["Camp Nou", "Narendra Modi Stadium", "Rungrado 1st of May Stadium", "Michigan Stadium"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Rungrado_May_Day_Stadium.jpg/1280px-Rungrado_May_Day_Stadium.jpg",
+      "tipus": "estadi"
+    },
+    {
+      "id": 225,
+      "q": "Qui va guanyar l'Euro 2020 (jugat el 2021)?",
+      "resposta": "Itàlia",
+      "opcions": ["Anglaterra", "Espanya", "Itàlia", "Dinamarca"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/0/03/Flag_of_Italy.svg",
+      "tipus": "trivia"
+    }
+  ],
+
+  "nivell3": [
+    {
+      "id": 301,
+      "q": "En quin any va guanyar Espanya el seu primer Mundial?",
+      "resposta": "2010",
+      "opcions": ["2006", "2008", "2010", "2012"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/9/9a/Flag_of_Spain.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 302,
+      "q": "Quants Mundials ha guanyat Pelé?",
+      "resposta": "3",
+      "opcions": ["1", "2", "3", "4"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Pel%C3%A9_con_el_mundial.jpg/800px-Pel%C3%A9_con_el_mundial.jpg",
+      "tipus": "historia"
+    },
+    {
+      "id": 303,
+      "q": "Quants gols va marcar Gerd Müller a un sol Mundial (1970)?",
+      "resposta": "10",
+      "opcions": ["7", "8", "10", "12"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282002%E2%80%932017%29.svg",
+      "tipus": "record"
+    },
+    {
+      "id": 304,
+      "q": "En quin any es va fundar la UEFA Champions League amb el format actual?",
+      "resposta": "1992",
+      "opcions": ["1955", "1980", "1992", "2000"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/f/f5/UEFA_Champions_League.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 305,
+      "q": "Quin club ha guanyat més Champions League?",
+      "resposta": "Real Madrid CF",
+      "opcions": ["AC Milan", "FC Barcelona", "Real Madrid CF", "Bayern Munich"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
+      "tipus": "record"
+    },
+    {
+      "id": 306,
+      "q": "Quants Mundials femenins ha guanyat els EUA?",
+      "resposta": "4",
+      "opcions": ["2", "3", "4", "5"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg",
+      "tipus": "record"
+    },
+    {
+      "id": 307,
+      "q": "En quin país es va inventar el futbol modern (s. XIX)?",
+      "resposta": "Anglaterra",
+      "opcions": ["França", "Anglaterra", "Escòcia", "Brasil"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/b/be/Flag_of_England.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 308,
+      "q": "Qui va guanyar la primera Pilota d'Or (1956)?",
+      "resposta": "Stanley Matthews",
+      "opcions": ["Alfredo Di Stéfano", "Stanley Matthews", "Lev Yashin", "Eusébio"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 309,
+      "q": "En quin any es va crear la FIFA?",
+      "resposta": "1904",
+      "opcions": ["1900", "1904", "1912", "1920"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FIFA_logo_without_slogan.svg/1280px-FIFA_logo_without_slogan.svg.png",
+      "tipus": "historia"
+    },
+    {
+      "id": 310,
+      "q": "Quin és el Mundial amb més espectadors en estadis (1994)?",
+      "resposta": "EUA 1994",
+      "opcions": ["Brasil 1950", "Mèxic 1986", "EUA 1994", "Alemanya 2006"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg",
+      "tipus": "record"
+    },
+    {
+      "id": 311,
+      "q": "Quants gols va marcar Ronaldo (el Fenomen) al Mundial 2002?",
+      "resposta": "8",
+      "opcions": ["5", "6", "8", "10"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/0/05/Flag_of_Brazil.svg",
+      "tipus": "record"
+    },
+    {
+      "id": 312,
+      "q": "En quin any Dinamarca va guanyar l'Euro de forma sorprenent?",
+      "resposta": "1992",
+      "opcions": ["1988", "1992", "1996", "2000"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Flag_of_Denmark.svg/1280px-Flag_of_Denmark.svg.png",
+      "tipus": "historia"
+    },
+    {
+      "id": 313,
+      "q": "Qui va guanyar la Pilota d'Or del Mundial 2022?",
+      "resposta": "Lionel Messi",
+      "opcions": ["Kylian Mbappé", "Emi Martínez", "Lionel Messi", "Luka Modrić"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Lionel-Messi-Argentina-2022-FIFA-World-Cup_%28cropped%29.jpg",
+      "tipus": "record"
+    },
+    {
+      "id": 314,
+      "q": "En quin any va néixer Zinedine Zidane?",
+      "resposta": "1972",
+      "opcions": ["1968", "1970", "1972", "1974"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 315,
+      "q": "Quants gols té Cristiano Ronaldo en selecció (rècord mundial)?",
+      "resposta": "130+",
+      "opcions": ["100-109", "110-119", "120-129", "130+"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg",
+      "tipus": "record"
+    },
+    {
+      "id": 316,
+      "q": "Quants títols de Lliga d'Espanya ha guanyat el Real Madrid?",
+      "resposta": "36",
+      "opcions": ["28", "32", "36", "40"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
+      "tipus": "record"
+    },
+    {
+      "id": 317,
+      "q": "En quin any es va disputar el primer Mundial de futbol?",
+      "resposta": "1930",
+      "opcions": ["1924", "1928", "1930", "1934"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Flag_of_Uruguay.svg/1280px-Flag_of_Uruguay.svg.png",
+      "tipus": "historia"
+    },
+    {
+      "id": 318,
+      "q": "Qui va ser l'entrenador d'Espanya al Mundial 2010?",
+      "resposta": "Vicente del Bosque",
+      "opcions": ["Luís Aragonés", "Vicente del Bosque", "Julen Lopetegui", "Luis Enrique"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/9/9a/Flag_of_Spain.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 319,
+      "q": "Quina selecció va guanyar el Mundial de futbol sala el 2021?",
+      "resposta": "Portugal",
+      "opcions": ["Brasil", "Argentina", "Espanya", "Portugal"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Flag_of_Portugal.svg",
+      "tipus": "trivia"
+    },
+    {
+      "id": 320,
+      "q": "Qui té el rècord de gols en una temporada a la Bundesliga (40 gols)?",
+      "resposta": "Robert Lewandowski",
+      "opcions": ["Gerd Müller", "Karl-Heinz Rummenigge", "Robert Lewandowski", "Thomas Müller"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/1/1b/FC_Bayern_M%C3%BCnchen_logo_%282002%E2%80%932017%29.svg",
+      "tipus": "record"
+    },
+    {
+      "id": 321,
+      "q": "En quin any el Barça va fer el triplet per primera vegada?",
+      "resposta": "2009",
+      "opcions": ["2006", "2009", "2011", "2015"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 322,
+      "q": "Qui va entrenar el FC Barcelona durant el triplet del 2009?",
+      "resposta": "Pep Guardiola",
+      "opcions": ["Johan Cruyff", "Frank Rijkaard", "Pep Guardiola", "Tito Vilanova"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 323,
+      "q": "Quin any va guanyar Argentina el seu tercer Mundial?",
+      "resposta": "2022",
+      "opcions": ["2014", "2018", "2022", "Encara no en té 3"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_Argentina.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 324,
+      "q": "On es va jugar el Mundial 2026?",
+      "resposta": "EUA, Mèxic i Canadà",
+      "opcions": ["EUA i Mèxic", "EUA, Mèxic i Canadà", "EUA i Canadà", "Mèxic i Canadà"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg",
+      "tipus": "trivia"
+    },
+    {
+      "id": 325,
+      "q": "Quin jugador va marcar el gol decisiu a la final del Mundial 2010?",
+      "resposta": "Andrés Iniesta",
+      "opcions": ["David Villa", "Fernando Torres", "Andrés Iniesta", "Xavi Hernández"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/9/9a/Flag_of_Spain.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 326,
+      "q": "Quin club va guanyar la Champions 2024?",
+      "resposta": "Real Madrid CF",
+      "opcions": ["Manchester City", "Borussia Dortmund", "Real Madrid CF", "Bayern Munich"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 327,
+      "q": "Qui va guanyar l'Eurocopa 2024?",
+      "resposta": "Espanya",
+      "opcions": ["Anglaterra", "França", "Espanya", "Alemanya"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/9/9a/Flag_of_Spain.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 328,
+      "q": "Quantes Champions ha guanyat el Real Madrid en total (fins 2024)?",
+      "resposta": "15",
+      "opcions": ["12", "13", "14", "15"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg",
+      "tipus": "record"
+    },
+    {
+      "id": 329,
+      "q": "Quins anys va ser Johan Cruyff Pilota d'Or?",
+      "resposta": "1971, 1973, 1974",
+      "opcions": ["1970, 1972, 1974", "1971, 1973, 1974", "1969, 1971, 1973", "1972, 1974, 1976"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg",
+      "tipus": "historia"
+    },
+    {
+      "id": 330,
+      "q": "Quin país va guanyar el primer Mundial femení el 1991?",
+      "resposta": "EUA",
+      "opcions": ["Noruega", "Alemanya", "EUA", "Brasil"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg",
+      "tipus": "historia"
+    }
+  ],
+
+  "mundial": [
+    {
+      "id": 401,
+      "q": "On es jugarà la final del Mundial 2026?",
+      "resposta": "MetLife Stadium, Nova Jersey",
+      "opcions": ["Rose Bowl, Pasadena", "MetLife Stadium, Nova Jersey", "Estadio Azteca, Mèxic", "BC Place, Vancouver"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 402,
+      "q": "Quantes seleccions participen al Mundial 2026?",
+      "resposta": "48",
+      "opcions": ["32", "40", "48", "64"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FIFA_logo_without_slogan.svg/1280px-FIFA_logo_without_slogan.svg.png",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 403,
+      "q": "Quines ciutats dels EUA acolliran partits del Mundial 2026?",
+      "resposta": "Nova York/Nova Jersey, Los Angeles, Dallas, San Francisco, Seattle, Boston, Miami, Kansas City, Philadelphia, Atlanta",
+      "opcions": ["Nova York, Los Angeles, Dallas, Miami", "Nova York/Nova Jersey, Los Angeles, Dallas, San Francisco, Seattle, Boston, Miami, Kansas City, Philadelphia, Atlanta", "Totes les ciutats dels EUA", "Només 5 ciutats"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 404,
+      "q": "Quin estadi mexicà tornarà a acollir el Mundial?",
+      "resposta": "Estadio Azteca",
+      "opcions": ["Estadio Jalisco", "Estadio BBVA", "Estadio Azteca", "Estadio Olímpico Universitario"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Flag_of_Mexico.svg/1280px-Flag_of_Mexico.svg.png",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 405,
+      "q": "Mèxic acollirà el seu... Mundial de futbol el 2026",
+      "resposta": "Tercer",
+      "opcions": ["Primer", "Segon", "Tercer", "Quart"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Flag_of_Mexico.svg/1280px-Flag_of_Mexico.svg.png",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 406,
+      "q": "La ciutat canadenca seu del Mundial 2026",
+      "resposta": "Toronto i Vancouver",
+      "opcions": ["Montreal i Ottawa", "Toronto i Vancouver", "Calgary i Edmonton", "Nomes Toronto"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/c/cf/Flag_of_Canada.svg",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 407,
+      "q": "Quin rècord batria el Azteca si acull partits el 2026?",
+      "resposta": "Primer estadi en acollir 3 Mundials",
+      "opcions": ["L'estadi més gran del món", "Primer estadi en acollir 3 Mundials", "L'estadi amb més gols mundialistes", "El primer d'Amèrica"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Flag_of_Mexico.svg/1280px-Flag_of_Mexico.svg.png",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 408,
+      "q": "Quants grups hi ha a la fase de grups del Mundial 2026?",
+      "resposta": "12",
+      "opcions": ["8", "10", "12", "16"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FIFA_logo_without_slogan.svg/1280px-FIFA_logo_without_slogan.svg.png",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 409,
+      "q": "Quin equip va guanyar l'últim Mundial que va acollir EUA?",
+      "resposta": "Brasil",
+      "opcions": ["Alemanya", "Itàlia", "Brasil", "Argentina"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/0/05/Flag_of_Brazil.svg",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 410,
+      "q": "El Mundial 2026 és el... de la FIFA",
+      "resposta": "23è",
+      "opcions": ["20è", "21è", "22è", "23è"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FIFA_logo_without_slogan.svg/1280px-FIFA_logo_without_slogan.svg.png",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 411,
+      "q": "En quin mes comença el Mundial 2026?",
+      "resposta": "Juny",
+      "opcions": ["Maig", "Juny", "Juliol", "Agost"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/en/a/a4/Flag_of_the_United_States.svg",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 412,
+      "q": "Quants partits es jugaran en total al Mundial 2026?",
+      "resposta": "104",
+      "opcions": ["64", "80", "96", "104"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FIFA_logo_without_slogan.svg/1280px-FIFA_logo_without_slogan.svg.png",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 413,
+      "q": "Quina selecció africana ha anat més lluny a un Mundial?",
+      "resposta": "Marroc (semifinals 2022)",
+      "opcions": ["Senegal (quarts 2002)", "Ghana (quarts 2010)", "Marroc (semifinals 2022)", "Camerun (quarts 1990)"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Flag_of_Morocco.svg",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 414,
+      "q": "Argentina és la campiona defensora. Quin número de samarreta porta Messi?",
+      "resposta": "10",
+      "opcions": ["9", "10", "11", "7"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_Argentina.svg",
+      "tipus": "mundial2026"
+    },
+    {
+      "id": 415,
+      "q": "Quin continent tindrà més places al Mundial 2026?",
+      "resposta": "Europa (16 places)",
+      "opcions": ["Amèrica (14 places)", "Europa (16 places)", "Àfrica (9 places)", "Àsia (8 places)"],
+      "imatge": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/FIFA_logo_without_slogan.svg/1280px-FIFA_logo_without_slogan.svg.png",
+      "tipus": "mundial2026"
+    }
+  ]
+}

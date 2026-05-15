@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Modes de Joc — Futbol Quiz</title>
+
+  <link rel="stylesheet" href="./fc/fc-theme.css" />
+
+  <style>
+    #bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.95}
+    .overlayFade{
+      position:fixed;inset:0;z-index:1;pointer-events:none;
+      background:
+        radial-gradient(900px 520px at 50% 15%, rgba(255,255,255,.08), rgba(0,0,0,.42)),
+        linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.28));
+    }
+    body > *:not(#bg):not(.overlayFade){position:relative;z-index:2}
+
+    :root{
+      --bg0:#05060A; --bg1:#0B1224;
+      --text:#EAF0FF; --muted:rgba(234,240,255,.72);
+      --line:rgba(234,240,255,.12);
+
+      --aqua:#1DE9FF; --mint:#30FFB2; --gold:#FFCC4A; --red:#FF4D6D; --blue:#60A5FA;
+
+      --shadow: 0 22px 70px rgba(0,0,0,.55);
+      --r1:16px; --r2:12px;
+      --max:1160px;
+
+      --fcRadius: 6px;
+      --fcRadiusSm: 4px;
+      --fcStroke: rgba(255,255,255,.16);
+      --fcStroke2: rgba(255,255,255,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 10% -10%, rgba(29,233,255,.14), transparent 60%),
+        radial-gradient(900px 520px at 100% 10%, rgba(255,204,74,.10), transparent 60%),
+        radial-gradient(900px 520px at 50% 115%, rgba(48,255,178,.12), transparent 65%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+      background-size: 54px 54px;
+      opacity:.12;
+      mask-image: radial-gradient(60% 52% at 50% 28%, #000 55%, transparent 100%);
+      pointer-events:none;
+    }
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+
+    .wrap{max-width:var(--max);margin:0 auto;padding:22px 18px 70px}
+
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .leftBtns{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 12px;border-radius:var(--fcRadiusSm);
+      background: rgba(255,255,255,.07);
+      border:1px solid var(--fcStroke);
+      font-weight:950;cursor:pointer;
+      transition: transform .14s ease, filter .14s ease, border-color .14s ease;
+      backdrop-filter: blur(12px);
+      position:relative;overflow:hidden;
+    }
+    .btn::after{
+      content:"";position:absolute;inset:0;
+      background: linear-gradient(120deg, transparent 10%, rgba(255,255,255,.22), transparent 40%);
+      transform: translateX(-140%);transition: transform .85s ease;pointer-events:none;
+    }
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.06);border-color:rgba(255,255,255,.22)}
+    .btn:hover::after{transform:translateX(140%)}
+
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 12px;border-radius:999px;
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.14);
+      font-weight:950;
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      white-space:nowrap;
+    }
+
+    .hero{
+      border-radius: var(--fcRadius);
+      border:1px solid var(--fcStroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      padding: 18px;
+      position:relative;
+      clip-path: polygon(0 0, 100% 0, 100% 85%, 96% 100%, 0 100%);
+    }
+    .hero::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(900px 260px at 15% 0%, rgba(29,233,255,.20), transparent 60%),
+        radial-gradient(900px 260px at 85% 0%, rgba(48,255,178,.14), transparent 60%),
+        linear-gradient(120deg, transparent 15%, rgba(255,255,255,.12), transparent 45%);
+      opacity:.85;pointer-events:none;
+      transform: translateX(-140%);
+      animation: sheen 5.4s linear infinite;
+    }
+    @keyframes sheen{0%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
+    .heroInner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .hero h1{margin:0;font-size:28px;letter-spacing:-.2px}
+    .hero p{margin:6px 0 0;color:var(--muted);font-weight:750}
+    .legend{display:flex;gap:10px;flex-wrap:wrap;font-weight:950;font-size:12px}
+    .leg{padding:8px 10px;border-radius:var(--fcRadiusSm);border:1px solid rgba(255,255,255,.14);background: rgba(0,0,0,.22);color:rgba(234,240,255,.9)}
+
+    .grid{margin-top:14px;display:grid;grid-template-columns: repeat(4, 1fr);gap:14px}
+    @media (max-width: 1050px){ .grid{grid-template-columns: repeat(2, 1fr);} }
+    @media (max-width: 680px){ .grid{grid-template-columns: 1fr;} }
+
+    .mode{
+      border-radius: var(--fcRadius);
+      border:1px solid var(--fcStroke);
+      background: rgba(0,0,0,.22);
+      box-shadow: 0 18px 55px rgba(0,0,0,.45);
+      overflow:hidden;
+      position:relative;
+      transition: transform .16s ease, filter .16s ease, border-color .16s ease;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 92% 100%, 0 100%);
+    }
+    .mode:hover{transform:translateY(-4px);filter:brightness(1.06);border-color:rgba(255,255,255,.22)}
+    .mode::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background:
+        radial-gradient(600px 240px at 15% 0%, var(--glow1), transparent 60%),
+        radial-gradient(600px 240px at 85% 0%, var(--glow2), transparent 60%);
+      opacity:.9; pointer-events:none;
+    }
+    .modeHead{
+      position:relative;
+      padding:14px 14px 12px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      display:flex;align-items:center;justify-content:space-between;gap:10px
+    }
+    .title{display:flex;align-items:center;gap:10px;font-weight:1000}
+    .icon{
+      width:44px;height:44px;border-radius:var(--fcRadiusSm);
+      display:grid;place-items:center;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+    }
+    .diff{
+      padding:8px 10px;border-radius:var(--fcRadiusSm);
+      font-weight:1000;font-size:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+    }
+    .modeBody{position:relative;padding:12px 14px 14px}
+    .modeBody p{margin:0 0 10px;color:var(--muted);font-weight:750;line-height:1.45}
+    .stats{display:flex;gap:8px;flex-wrap:wrap;font-weight:900;font-size:12px}
+    .pill{padding:7px 10px;border-radius:var(--fcRadiusSm);border:1px solid rgba(255,255,255,.14);background: rgba(0,0,0,.22)}
+    .go{
+      width:100%;
+      border:0;
+      padding:12px 14px;
+      border-radius:var(--fcRadiusSm);
+      font-weight:1100;
+      cursor:pointer;
+      background: var(--btn);
+      color: var(--btnText);
+      margin-top:12px;
+      transition: transform .14s ease, filter .14s ease;
+      position:relative;overflow:hidden;
+      box-shadow: 0 14px 36px rgba(0,0,0,.35);
+    }
+    .go::after{
+      content:"";position:absolute;inset:0;
+      background: linear-gradient(120deg, transparent 10%, rgba(255,255,255,.22), transparent 40%);
+      transform: translateX(-140%);transition: transform .85s ease;pointer-events:none;
+    }
+    .go:hover{filter:brightness(1.05); transform:translateY(-1px)}
+    .go:hover::after{transform: translateX(140%)}
+    .go:active{transform:translateY(0px)}
+
+    .m1{--glow1: rgba(29,233,255,.20); --glow2: rgba(48,255,178,.14); --btn: linear-gradient(90deg, rgba(29,233,255,.95), rgba(48,255,178,.95)); --btnText:#061018;}
+    .m2{--glow1: rgba(96,165,250,.20); --glow2: rgba(29,233,255,.14); --btn: linear-gradient(90deg, rgba(96,165,250,.95), rgba(29,233,255,.95)); --btnText:#061018;}
+    .m3{--glow1: rgba(255,204,74,.22); --glow2: rgba(255,77,109,.14); --btn: linear-gradient(90deg, rgba(255,204,74,.95), rgba(255,77,109,.90)); --btnText:#140F08;}
+    .wc{--glow1: rgba(255,204,74,.20); --glow2: rgba(96,165,250,.16); --btn: linear-gradient(90deg, rgba(96,165,250,.95), rgba(255,204,74,.95)); --btnText:#061018;}
+  </style>
+</head>
+
+<body>
+  <canvas id="bg"></canvas>
+  <div class="overlayFade"></div>
+
+  <script>
+    const AUTH_KEY="fq_auth_v1";
+    let authUser=null;
+    try{authUser=JSON.parse(localStorage.getItem(AUTH_KEY)||"null")}catch{}
+    if(!authUser) location.replace("./auth.html?next=modes.html");
+    window.__FQ_USER__ = authUser;
+  </script>
+
+  <main class="wrap">
+    <div class="topbar">
+      <div class="leftBtns">
+        <button class="btn" type="button" onclick="location.href='./perfil.html'">← Perfil</button>
+        <button class="btn" type="button" onclick="location.href='./index.html'">Inici</button>
+      </div>
+      <div class="chip">🏆 <span id="pts">0</span> pts</div>
+    </div>
+
+    <section class="hero">
+      <div class="heroInner">
+        <div>
+          <h1>Modes de Joc</h1>
+          <p>Estil FC. Animació. Dificultat progressiva.</p>
+        </div>
+        <div class="legend">
+          <span class="leg">👕 Kits</span>
+          <span class="leg">🏟️ Estadis</span>
+          <span class="leg">🏆 Història</span>
+          <span class="leg">🌍 Mundial 2026</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="mode m1">
+        <div class="modeHead">
+          <div class="title"><div class="icon">👕</div> Nivell 1</div>
+          <div class="diff">FÀCIL</div>
+        </div>
+        <div class="modeBody">
+          <p>Equipacions sense escut + crest pixelat.</p>
+          <div class="stats">
+            <span class="pill">⏱ 15s</span><span class="pill">❓ 20</span><span class="pill">💡 2</span>
+          </div>
+          <button class="go" onclick="location.href='./nivell1.html'">Entrar</button>
+        </div>
+      </article>
+
+      <article class="mode m2">
+        <div class="modeHead">
+          <div class="title"><div class="icon">🏟️</div> Nivell 2</div>
+          <div class="diff">DIFÍCIL</div>
+        </div>
+        <div class="modeBody">
+          <p>Estadis + futbolistes amb menys pistes.</p>
+          <div class="stats">
+            <span class="pill">⏱ 20s</span><span class="pill">❓ 25</span><span class="pill">💡 1</span>
+          </div>
+          <button class="go" onclick="location.href='./nivell2.html'">Entrar</button>
+        </div>
+      </article>
+
+      <article class="mode m3">
+        <div class="modeHead">
+          <div class="title"><div class="icon">🏆</div> Nivell 3</div>
+          <div class="diff">MOLT DIFÍCIL</div>
+        </div>
+        <div class="modeBody">
+          <p>Moments històrics + trivia general.</p>
+          <div class="stats">
+            <span class="pill">⏱ 25s</span><span class="pill">❓ 30</span><span class="pill">💡 1</span>
+          </div>
+          <button class="go" onclick="location.href='./nivell3.html'">Entrar</button>
+        </div>
+      </article>
+
+      <article class="mode wc">
+        <div class="modeHead">
+          <div class="title"><div class="icon">🌍</div> Mundial 2026</div>
+          <div class="diff">EVENT</div>
+        </div>
+        <div class="modeBody">
+          <p>Ambient USA 2026 + Copa del Món. Preguntes especials.</p>
+          <div class="stats">
+            <span class="pill">🏆 Trophy</span><span class="pill">🇺🇸 USA</span><span class="pill">⚡ Event</span>
+          </div>
+          <button class="go" onclick="location.href='./mundial2026.html'">Entrar</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const u = window.__FQ_USER__ || null;
+    const ptsEl = document.getElementById("pts");
+    const n = (u && typeof u.points === "number") ? u.points : 1250;
+    ptsEl.textContent = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  </script>
+
+  <script type="module">
+    import { startFCBackground } from "./fc/fc-bg.js";
+    const c = document.getElementById("bg");
+    if (c) startFCBackground(c);
+  </script>
+</body>
+</html>

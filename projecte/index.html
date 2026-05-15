@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Futbol Quiz — Home</title>
+
+  <!-- ✅ FC THEME -->
+  <link rel="stylesheet" href="./fc/fc-theme.css" />
+
+  <style>
+    /* ✅ FC animated background layer */
+    #bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.95}
+    .overlayFade{
+      position:fixed;inset:0;z-index:1;pointer-events:none;
+      background:
+        radial-gradient(900px 520px at 50% 15%, rgba(255,255,255,.06), rgba(0,0,0,.45)),
+        linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.35));
+    }
+    body > *:not(#bg):not(.overlayFade){position:relative;z-index:2}
+
+    :root{
+      --bg0:#070A12;
+      --bg1:#0B1224;
+      --text:#EAF0FF;
+      --muted:rgba(234,240,255,.72);
+      --line:rgba(234,240,255,.10);
+
+      --cyan:#22D3EE;
+      --green:#34D399;
+      --gold:#FBBF24;
+      --blue:#60A5FA;
+      --pink:#FB7185;
+
+      --shadow: 0 22px 70px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 14px;
+
+      --max: 1160px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 10% -10%, rgba(34,211,238,.18), transparent 60%),
+        radial-gradient(850px 480px at 95% 0%, rgba(251,191,36,.10), transparent 60%),
+        radial-gradient(900px 520px at 50% 110%, rgba(52,211,153,.12), transparent 65%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+      background-size: 44px 44px;
+      opacity:.14;
+      mask-image: radial-gradient(60% 50% at 50% 30%, #000 55%, transparent 100%);
+      pointer-events:none;
+      transform: translateZ(0);
+    }
+
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:28px 18px 70px}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(8,12,24,.82), rgba(8,12,24,.55));
+      border-bottom:1px solid var(--line);
+    }
+    .nav__inner{max-width:var(--max);margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:.3px}
+    .logo{
+      width:36px;height:36px;border-radius:12px;
+      display:grid;place-items:center;
+      background: rgba(34,211,238,.12);
+      border:1px solid rgba(34,211,238,.28);
+      box-shadow: 0 0 0 6px rgba(34,211,238,.06);
+    }
+    .navlinks{display:flex;gap:10px;align-items:center;color:rgba(234,240,255,.82);font-weight:800;font-size:13px}
+    .navlinks a{
+      padding:10px 12px;border-radius:12px;border:1px solid transparent;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .navlinks a:hover{background: rgba(255,255,255,.06);border-color: rgba(255,255,255,.10);transform: translateY(-1px)}
+    .right{display:flex;align-items:center;gap:10px}
+    .chip{
+      display:flex;align-items:center;gap:8px;
+      padding:10px 12px;border-radius:999px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      font-weight:900;font-size:13px;
+      white-space:nowrap;
+    }
+    .avatar{
+      width:38px;height:38px;border-radius:14px;
+      display:grid;place-items:center;
+      background: rgba(96,165,250,.10);
+      border:1px solid rgba(96,165,250,.30);
+      box-shadow: 0 0 0 6px rgba(96,165,250,.06);
+      transition: transform .16s ease, filter .16s ease;
+    }
+    .avatar:hover{transform: translateY(-1px); filter: brightness(1.05)}
+    @media (max-width: 980px){ .navlinks{display:none} }
+
+    /* HERO */
+    .hero{margin-top:18px;text-align:left;animation: in .55s ease both}
+    .hero h1{margin:0 0 10px;font-size: clamp(32px, 3.5vw, 54px);letter-spacing:-.7px;line-height:1.05}
+    .hero p{margin:0;color:var(--muted);font-weight:650}
+    .hero .glow{
+      display:inline-block;
+      background: linear-gradient(90deg, var(--cyan), var(--green), var(--gold), var(--cyan));
+      background-size: 220% 100%;
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      animation: grad 4s linear infinite;
+    }
+    @keyframes grad { 0%{background-position:0% 50%} 100%{background-position:220% 50%} }
+    @keyframes in { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+    /* PANEL */
+    .panel{
+      margin-top:18px;
+      border-radius: 22px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panel__head{
+      padding:18px 18px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .panel__head h2{margin:0;font-size:14px;letter-spacing:.2px;color:rgba(234,240,255,.85)}
+    .mini{color:var(--muted);font-weight:700;font-size:12px}
+
+    /* LEVEL CARDS */
+    .grid{padding:18px;display:grid;grid-template-columns: repeat(3, 1fr);gap:14px}
+    @media (max-width: 980px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      position:relative;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.05);
+      overflow:hidden;
+      transform: translateZ(0);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      animation: cardIn .55s ease both;
+    }
+    .card:nth-child(2){animation-delay:.06s}
+    .card:nth-child(3){animation-delay:.12s}
+    @keyframes cardIn{from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)}}
+    .card:hover{transform: translateY(-4px);border-color: rgba(255,255,255,.18);box-shadow: 0 18px 55px rgba(0,0,0,.40)}
+    .card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(500px 200px at 10% 0%, rgba(34,211,238,.18), transparent 55%),
+                  radial-gradient(600px 240px at 80% 20%, rgba(52,211,153,.12), transparent 60%);
+      opacity:.9;pointer-events:none;
+    }
+    .card::after{
+      content:"";position:absolute; inset:0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,.10), transparent 60%);
+      transform: translateX(-120%);transition: transform .7s ease;pointer-events:none;
+    }
+    .card:hover::after{ transform: translateX(120%); }
+
+    .card__inner{position:relative;padding:18px}
+    .tagrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .tag{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.15);
+      font-weight:950;font-size:12px;letter-spacing:.2px;
+    }
+    .diff{font-weight:950;font-size:11px;padding:8px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.15);color:rgba(234,240,255,.9)}
+    .title{margin:0 0 8px;font-size:18px;letter-spacing:.2px}
+    .desc{margin:0;color:var(--muted);font-weight:650;line-height:1.4;min-height:42px}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;color:rgba(234,240,255,.85);font-weight:800;font-size:12px}
+    .pill2{padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.10);background:rgba(0,0,0,.15)}
+    .btn{
+      margin-top:14px;
+      width:100%;
+      padding:12px 14px;
+      border:0;
+      border-radius: 16px;
+      font-weight:950;
+      letter-spacing:.2px;
+      cursor:pointer;
+      transition: transform .14s ease, filter .14s ease;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btn:focus-visible{outline: 3px solid rgba(96,165,250,.35); outline-offset: 2px;}
+    .btn1{background: linear-gradient(90deg, rgba(34,211,238,.95), rgba(52,211,153,.95)); color:#061018}
+    .btn2{background: linear-gradient(90deg, rgba(96,165,250,.95), rgba(34,211,238,.95)); color:#061018}
+    .btn3{background: linear-gradient(90deg, rgba(251,191,36,.95), rgba(251,113,133,.90)); color:#14110a}
+
+    .toast{
+      position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+      background: rgba(8,12,24,.88);
+      border:1px solid rgba(255,255,255,.12);
+      padding:10px 12px;
+      border-radius: 14px;
+      color:#fff;
+      font-weight:800;
+      font-size:13px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.55);
+      display:none;
+      max-width: calc(100% - 24px);
+      backdrop-filter: blur(12px);
+    }
+    .toast.show{display:block; animation: pop .18s ease}
+    @keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(8px)} to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+    /* =======================================================================
+       ✅ FC OVERRIDE (això és el que CANVIA el look a “FC” sense tocar el HTML)
+       ======================================================================= */
+    :root{
+      --fcRadius: 6px;          /* gairebé quadrat */
+      --fcRadiusSm: 4px;
+      --fcStroke: rgba(255,255,255,.16);
+      --fcStroke2: rgba(255,255,255,.10);
+      --fcGlass: rgba(255,255,255,.06);
+    }
+
+    /* més clar / menys fosc */
+    body{filter: none}
+    .overlayFade{background:
+      radial-gradient(900px 520px at 50% 15%, rgba(255,255,255,.10), rgba(0,0,0,.42)),
+      linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.28));
+    }
+
+    /* panels “diagonals” */
+    .panel, .card{
+      border-radius: var(--fcRadius) !important;
+      border-color: var(--fcStroke) !important;
+    }
+    .panel{
+      clip-path: polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03)) !important;
+    }
+    .panel__head{
+      position: relative;
+      background: linear-gradient(90deg, rgba(34,211,238,.10), rgba(251,191,36,.06), rgba(52,211,153,.08));
+    }
+    .panel__head::after{
+      content:"";
+      position:absolute; inset:auto 0 0 0;
+      height:1px;
+      background: linear-gradient(90deg, rgba(34,211,238,.6), rgba(255,255,255,.0), rgba(251,191,36,.55));
+      opacity:.55;
+    }
+
+    .card{
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 92% 100%, 0 100%);
+      background: rgba(255,255,255,.055) !important;
+    }
+    .tag, .diff, .pill2{
+      border-radius: var(--fcRadiusSm) !important;
+      border-color: var(--fcStroke2) !important;
+      background: rgba(0,0,0,.22) !important;
+    }
+
+    /* botons “FC” */
+    .btn, .btn1, .btn2, .btn3{
+      border-radius: var(--fcRadiusSm) !important;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(0,0,0,.35);
+    }
+    .btn::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(120deg, transparent 10%, rgba(255,255,255,.22), transparent 40%);
+      transform: translateX(-140%);
+      transition: transform .85s ease;
+      pointer-events:none;
+      opacity:.9;
+    }
+    .btn:hover::after{ transform: translateX(140%); }
+    .btn:hover{ transform: translateY(-1px) scale(1.01); filter: brightness(1.05); }
+
+    /* nav links més “HUD” */
+    .navlinks a{
+      border-radius: var(--fcRadiusSm) !important;
+      border:1px solid transparent;
+    }
+    .navlinks a:hover{
+      border-color: rgba(255,255,255,.14);
+      background: rgba(255,255,255,.07);
+    }
+    .chip{border-radius: 999px}
+    .avatar{border-radius: var(--fcRadius) !important;}
+  </style>
+</head>
+
+<body>
+  <canvas id="bg"></canvas>
+  <div class="overlayFade"></div>
+
+  <!-- ✅ GUARD LOGIN -->
+  <script>
+    const AUTH_KEY = "fq_auth_v1";
+    let authUser = null;
+    try { authUser = JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch {}
+    if (!authUser) window.location.replace("./auth.html?next=index.html");
+    window.__FQ_USER__ = authUser;
+  </script>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <div class="brand">
+        <div class="logo">⚽</div>
+        <span>Futbol Quiz</span>
+      </div>
+
+      <nav class="navlinks">
+        <a href="./index.html">Inici</a>
+        <a href="./modes.html">Modes</a>
+        <a href="#ranking">Rànquing</a>
+        <a href="./perfil.html">Perfil</a>
+      </nav>
+
+      <div class="right">
+        <div class="chip" title="Punts acumulats">🏆 <span id="points">1.250</span> pts</div>
+        <a class="avatar" href="./perfil.html" title="Perfil">👤</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Benvingut al <span class="glow">Futbol Quiz</span></h1>
+      <p>3 nivells. Més ritme. Més pressió. Més futbol.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2>Nivells ràpids</h2>
+        <div class="mini">Tots els modes a <b>Modes</b> →</div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card__inner">
+            <div class="tagrow">
+              <div class="tag">👕 Nivell 1</div>
+              <div class="diff">FÀCIL</div>
+            </div>
+            <h3 class="title">Equipacions + escuts pixelats</h3>
+            <p class="desc">Endevina el club amb samarretes sense escut i escuts borrosos.</p>
+            <div class="meta">
+              <span class="pill2">⏱ 15s</span>
+              <span class="pill2">❓ 20</span>
+              <span class="pill2">💡 Pistes: 2</span>
+            </div>
+            <button class="btn btn1" data-go="./nivell1.html">Jugar Nivell 1</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__inner">
+            <div class="tagrow">
+              <div class="tag">🏟️ Nivell 2</div>
+              <div class="diff">DIFÍCIL</div>
+            </div>
+            <h3 class="title">Estadis + futbolistes</h3>
+            <p class="desc">Angles trampa, estadis mítics i jugadors amb dades amagades.</p>
+            <div class="meta">
+              <span class="pill2">⏱ 20s</span>
+              <span class="pill2">❓ 25</span>
+              <span class="pill2">💡 Pistes: 1</span>
+            </div>
+            <button class="btn btn2" data-go="./nivell2.html">Jugar Nivell 2</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__inner">
+            <div class="tagrow">
+              <div class="tag">🏆 Nivell 3</div>
+              <div class="diff">MOLT DIFÍCIL</div>
+            </div>
+            <h3 class="title">Moments històrics + trivia</h3>
+            <p class="desc">Finals, gols icònics i preguntes generals del futbol.</p>
+            <div class="meta">
+              <span class="pill2">⏱ 25s</span>
+              <span class="pill2">❓ 30</span>
+              <span class="pill2">💡 Pistes: 1</span>
+            </div>
+            <button class="btn btn3" data-go="./nivell3.html">Jugar Nivell 3</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    const pointsEl = document.getElementById("points");
+
+    const currentUser = window.__FQ_USER__ || null;
+    let points = (currentUser && typeof currentUser.points === "number") ? currentUser.points : 1250;
+
+    function formatPts(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+    function show(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(show._t);
+      show._t = setTimeout(()=>toast.classList.remove("show"), 1800);
+    }
+
+    pointsEl.textContent = formatPts(points);
+
+    document.querySelectorAll("[data-go]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const url = btn.dataset.go;
+        points += 10;
+        pointsEl.textContent = formatPts(points);
+        show("Carregant mode… (+10 pts)");
+
+        try{
+          if (currentUser) {
+            currentUser.points = points;
+            localStorage.setItem("fq_auth_v1", JSON.stringify(currentUser));
+          }
+        }catch{}
+
+        setTimeout(()=> window.location.href = url, 250);
+      });
+    });
+  </script>
+
+  <!-- ✅ FC background start -->
+  <script type="module">
+    import { startFCBackground } from "./fc/fc-bg.js";
+    const c = document.getElementById("bg");
+    if (c) startFCBackground(c);
+  </script>
+</body>
+</html>

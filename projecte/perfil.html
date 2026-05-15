@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Perfil — Futbol Quiz</title>
+
+  <link rel="stylesheet" href="./fc/fc-theme.css" />
+
+  <style>
+    #bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.95}
+    .overlayFade{
+      position:fixed;inset:0;z-index:1;pointer-events:none;
+      background:
+        radial-gradient(900px 520px at 50% 15%, rgba(255,255,255,.08), rgba(0,0,0,.42)),
+        linear-gradient(180deg, rgba(0,0,0,.02), rgba(0,0,0,.28));
+    }
+    body > *:not(#bg):not(.overlayFade){position:relative;z-index:2}
+
+    :root{
+      --bg0:#070A12; --bg1:#0B1224;
+      --text:#EAF0FF; --muted:rgba(234,240,255,.72);
+      --line:rgba(234,240,255,.10);
+      --cyan:#22D3EE; --green:#34D399; --gold:#FBBF24; --blue:#60A5FA; --pink:#FB7185;
+      --shadow: 0 22px 70px rgba(0,0,0,.55);
+      --radius:18px; --max:1160px;
+
+      --fcRadius: 6px;
+      --fcRadiusSm: 4px;
+      --fcStroke: rgba(255,255,255,.16);
+      --fcStroke2: rgba(255,255,255,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 10% -10%, rgba(34,211,238,.18), transparent 60%),
+        radial-gradient(850px 480px at 95% 0%, rgba(251,191,36,.10), transparent 60%),
+        radial-gradient(900px 520px at 50% 110%, rgba(52,211,153,.12), transparent 65%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+      background-size: 44px 44px;
+      opacity:.14;
+      mask-image: radial-gradient(60% 50% at 50% 30%, #000 55%, transparent 100%);
+      pointer-events:none;
+    }
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:22px 18px 70px}
+
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .back{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 12px;border-radius:var(--fcRadiusSm);
+      background: rgba(255,255,255,.07);
+      border:1px solid var(--fcStroke);
+      font-weight:950;
+      cursor:pointer;
+      transition: transform .16s ease, filter .16s ease, border-color .16s ease;
+      backdrop-filter: blur(12px);
+      position:relative;overflow:hidden;
+    }
+    .back::after{
+      content:"";position:absolute;inset:0;
+      background: linear-gradient(120deg, transparent 10%, rgba(255,255,255,.22), transparent 40%);
+      transform: translateX(-140%);transition: transform .85s ease;pointer-events:none;
+    }
+    .back:hover{transform:translateY(-1px);filter:brightness(1.06);border-color:rgba(255,255,255,.22)}
+    .back:hover::after{transform: translateX(140%)}
+    .danger{border-color: rgba(251,113,133,.28); background: rgba(251,113,133,.12)}
+    .danger:hover{filter:brightness(1.08)}
+
+    .panel{
+      border-radius: var(--fcRadius);
+      border:1px solid var(--fcStroke);
+      background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      animation: in .55s ease both;
+      clip-path: polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%);
+    }
+    @keyframes in{from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)}}
+
+    .head{
+      padding:18px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      border-bottom:1px solid rgba(255,255,255,.10);
+      background:
+        linear-gradient(90deg, rgba(34,211,238,.12), rgba(251,191,36,.06), rgba(52,211,153,.10));
+      position:relative;
+    }
+    .head::after{
+      content:"";
+      position:absolute; left:0; right:0; bottom:0;
+      height:1px;
+      background: linear-gradient(90deg, rgba(34,211,238,.7), rgba(255,255,255,.0), rgba(251,191,36,.6));
+      opacity:.55;
+    }
+
+    .avatar{
+      width:66px;height:66px;border-radius:var(--fcRadius);
+      display:grid;place-items:center;
+      font-weight:1000;
+      background: rgba(96,165,250,.12);
+      border:1px solid rgba(96,165,250,.32);
+      box-shadow: 0 0 0 7px rgba(96,165,250,.06);
+      letter-spacing:.5px;
+    }
+    .hinfo{min-width:0}
+    .hinfo h1{margin:0 0 6px;font-size:22px;letter-spacing:-.2px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{
+      padding:7px 10px;border-radius:var(--fcRadiusSm);
+      background: rgba(0,0,0,.22);
+      border:1px solid var(--fcStroke2);
+      color:rgba(234,240,255,.90);
+      font-weight:900;font-size:12px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+      padding:16px 18px 18px;
+      border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .stat{
+      padding:14px 12px;
+      border-radius: var(--fcRadius);
+      background: rgba(0,0,0,.22);
+      border:1px solid var(--fcStroke2);
+      text-align:center;
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 92% 100%, 0 100%);
+    }
+    .sicon{
+      width:42px;height:42px;margin:0 auto 8px;border-radius:var(--fcRadiusSm);
+      display:grid;place-items:center;
+      background: rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      font-size:18px;
+    }
+    .value{margin:0;font-size:20px;font-weight:1000}
+    .label{margin:2px 0 0;color:var(--muted);font-weight:750;font-size:12px}
+
+    .section{padding:16px 18px}
+    .section h2{margin:0 0 10px;font-size:14px;letter-spacing:.2px;color:rgba(234,240,255,.85)}
+
+    .medals{display:flex;gap:10px;flex-wrap:wrap}
+    .medal{
+      flex:1;
+      min-width: 220px;
+      padding:14px 14px;
+      border-radius: var(--fcRadius);
+      border:1px solid var(--fcStroke2);
+      background: rgba(0,0,0,.22);
+      display:flex;align-items:center;gap:10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.30);
+      clip-path: polygon(0 0, 100% 0, 100% 86%, 94% 100%, 0 100%);
+    }
+    .medal .micon{
+      width:42px;height:42px;border-radius:var(--fcRadiusSm);
+      display:grid;place-items:center;
+      background: rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      font-size:18px;
+    }
+    .medal b{display:block;font-weight:1000}
+    .medal small{color:var(--muted);font-weight:800}
+
+    .actions{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    .action{
+      min-height: 150px;
+      border-radius: var(--fcRadius);
+      border:1px solid var(--fcStroke2);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 18px 50px rgba(0,0,0,.32);
+      position:relative;
+      overflow:hidden;
+      cursor:pointer;
+      transition: transform .18s ease, filter .18s ease, border-color .18s ease;
+      padding:18px;
+      display:flex;flex-direction:column;justify-content:space-between;
+      clip-path: polygon(0 0, 100% 0, 100% 90%, 92% 100%, 0 100%);
+    }
+    .action:hover{transform: translateY(-4px);filter:brightness(1.06);border-color: rgba(255,255,255,.22)}
+    .action::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(520px 220px at 15% 0%, rgba(34,211,238,.16), transparent 60%),
+                  radial-gradient(520px 220px at 85% 0%, rgba(251,191,36,.10), transparent 60%);
+      pointer-events:none;
+    }
+    .action::after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(120deg, transparent 10%, rgba(255,255,255,.18), transparent 40%);
+      transform: translateX(-140%);
+      transition: transform .9s ease;
+      pointer-events:none;
+      opacity:.9;
+    }
+    .action:hover::after{transform: translateX(140%)}
+
+    .action .top{position:relative;display:flex;align-items:center;justify-content:space-between}
+    .action .big{font-size:28px}
+    .action h3{position:relative;margin:10px 0 6px;font-size:18px;letter-spacing:.2px}
+    .action p{position:relative;margin:0;color:var(--muted);font-weight:750;font-size:13px}
+    .action .go{position:relative;margin-top:12px;font-weight:1000;color:rgba(234,240,255,.92)}
+
+    @media (max-width: 980px){
+      .stats{grid-template-columns:repeat(2,1fr)}
+      .actions{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bg"></canvas>
+  <div class="overlayFade"></div>
+
+  <script>
+    const AUTH_KEY = "fq_auth_v1";
+    let authUser = null;
+    try { authUser = JSON.parse(localStorage.getItem(AUTH_KEY) || "null"); } catch {}
+    if (!authUser) window.location.replace("./auth.html?next=perfil.html");
+    window.__FQ_USER__ = authUser;
+  </script>
+
+  <main class="wrap">
+    <div class="topbar">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="back" type="button" onclick="window.location.href='./index.html'">← Tornar a Inici</button>
+        <button class="back" type="button" onclick="window.location.href='./modes.html'">Modes de Joc →</button>
+      </div>
+      <button class="back danger" id="logoutBtn" type="button">Logout</button>
+    </div>
+
+    <section class="panel">
+      <header class="head">
+        <div class="avatar" id="avatar">MR</div>
+        <div class="hinfo">
+          <h1 id="username">Marc Rodríguez</h1>
+          <div class="chips">
+            <span class="chip" id="rankChip">Rang: Expert</span>
+            <span class="chip" id="worldChip">#47 Mundial</span>
+            <span class="chip">Season XP: 9.4k</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="stats">
+        <div class="stat"><div class="sicon">🏆</div><p class="value" id="pointsVal">1.250</p><p class="label">Punts Totals</p></div>
+        <div class="stat"><div class="sicon">🎖️</div><p class="value">12</p><p class="label">Medalles</p></div>
+        <div class="stat"><div class="sicon">🎮</div><p class="value">89</p><p class="label">Partides</p></div>
+        <div class="stat"><div class="sicon">✅</div><p class="value">84%</p><p class="label">Encerts</p></div>
+      </div>
+
+      <div class="section">
+        <h2>Assoliments recents</h2>
+        <div class="medals">
+          <div class="medal"><div class="micon">👕</div><div><b>Mestre Nivell 1</b><small>10 correctes seguides</small></div></div>
+          <div class="medal"><div class="micon">🔥</div><div><b>Ratxa de 10</b><small>Sense fallar</small></div></div>
+          <div class="medal"><div class="micon">⏱️</div><div><b>Resposta Ràpida</b><small>Menys de 3s</small></div></div>
+        </div>
+
+        <div class="actions">
+          <div class="action" onclick="location.href='./index.html'">
+            <div class="top"><span class="big">▶</span><span class="go">GO</span></div>
+            <h3>Jugar</h3>
+            <p>Partida ràpida amb el teu mode preferit</p>
+          </div>
+
+          <div class="action" onclick="location.href='./modes.html'">
+            <div class="top"><span class="big">☰</span><span class="go">OPEN</span></div>
+            <h3>Modes de Joc</h3>
+            <p>Tria entre 3 nivells: fàcil → molt difícil</p>
+          </div>
+
+          <div class="action" onclick="location.href='./index.html#ranking'">
+            <div class="top"><span class="big">⭐</span><span class="go">RANK</span></div>
+            <h3>Classificació</h3>
+            <p>Escala posicions i supera els teus amics</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const u = window.__FQ_USER__ || null;
+
+    function initials(name){
+      const parts = (name || "").trim().split(/\s+/).filter(Boolean);
+      const a = (parts[0] || "U")[0];
+      const b = (parts[1] || parts[0] || "U")[0];
+      return (a + b).toUpperCase();
+    }
+    function formatPts(n){ return (n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+
+    if (u) {
+      const name = u.username || "Usuari";
+      document.getElementById("username").textContent = name;
+      document.getElementById("avatar").textContent = initials(name);
+
+      const pts = (typeof u.points === "number") ? u.points : 1250;
+      document.getElementById("pointsVal").textContent = formatPts(pts);
+
+      if (u.level) document.getElementById("rankChip").textContent = `Rang: ${u.level}`;
+      if (u.rank) document.getElementById("worldChip").textContent = u.rank;
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", ()=>{
+      localStorage.removeItem("fq_auth_v1");
+      window.location.replace("./auth.html?next=index.html");
+    });
+  </script>
+
+  <script type="module">
+    import { startFCBackground } from "./fc/fc-bg.js";
+    const c = document.getElementById("bg");
+    if (c) startFCBackground(c);
+  </script>
+</body>
+</html>

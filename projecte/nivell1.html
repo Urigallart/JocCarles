@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Nivell 1 — Futbol Quiz</title>
+<style>
+  :root{
+    --bg0:#05060A; --bg1:#0B1224;
+    --text:#EAF0FF; --muted:rgba(234,240,255,.72);
+    --line:rgba(234,240,255,.12);
+    --aqua:#1DE9FF; --mint:#30FFB2; --gold:#FFCC4A; --red:#FF4D6D; --blue:#60A5FA;
+    --panel:rgba(255,255,255,.06); --panel2:rgba(0,0,0,.30);
+    --shadow:0 30px 85px rgba(0,0,0,.60); --shadow2:0 14px 50px rgba(0,0,0,.45);
+    --r1:16px; --r2:12px; --max:1000px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+    color:var(--text);
+    background:
+      radial-gradient(900px 520px at 10% -10%,rgba(29,233,255,.14),transparent 60%),
+      radial-gradient(900px 520px at 100% 10%,rgba(255,204,74,.10),transparent 60%),
+      radial-gradient(900px 520px at 50% 115%,rgba(48,255,178,.12),transparent 65%),
+      linear-gradient(180deg,var(--bg0),var(--bg1));
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;
+    background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+               linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:54px 54px;opacity:.18;
+    mask-image:radial-gradient(60% 52% at 50% 28%,#000 55%,transparent 100%);
+    pointer-events:none;
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:18px 16px 70px}
+  .hud{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 14px;flex-wrap:wrap}
+  .btn{border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:var(--text);padding:10px 12px;border-radius:var(--r2);font-weight:950;cursor:pointer;transition:transform .14s ease,filter .14s ease,border-color .14s ease;backdrop-filter:blur(12px)}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.06);border-color:rgba(255,255,255,.22)}
+  .btn:active{transform:translateY(0)}
+  .hudRight{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .chip{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:999px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.14);font-weight:950;box-shadow:0 12px 30px rgba(0,0,0,.35);white-space:nowrap}
+  .chip .small{color:var(--muted);font-weight:900;font-size:12px}
+  .panel{position:relative;border-radius:var(--r1);border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));box-shadow:var(--shadow);overflow:hidden;animation:in .45s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .panel::before{content:"";position:absolute;inset:-1px;background:radial-gradient(700px 280px at 10% 0%,rgba(29,233,255,.18),transparent 60%),radial-gradient(700px 280px at 85% 0%,rgba(48,255,178,.12),transparent 62%);pointer-events:none;opacity:.95}
+  .panel::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 15%,rgba(255,255,255,.10),transparent 45%);transform:translateX(-140%);animation:sheen 5.2s linear infinite;pointer-events:none;opacity:.55}
+  @keyframes sheen{0%{transform:translateX(-140%)}100%{transform:translateX(140%)}}
+  .topline{position:relative;padding:14px 16px 12px;border-bottom:1px solid rgba(255,255,255,.10);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .modeTag{display:flex;align-items:center;gap:10px;font-weight:1000}
+  .badge{width:44px;height:44px;border-radius:var(--r2);display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);box-shadow:0 0 0 8px rgba(29,233,255,.05)}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;color:rgba(234,240,255,.88);font-weight:900;font-size:12px}
+  .pill{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22)}
+  .timerWrap{position:relative;padding:12px 16px 0}
+  .timer{height:10px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);overflow:hidden}
+  .timer>div{height:100%;width:100%;background:linear-gradient(90deg,var(--mint),var(--aqua),var(--gold));transition:width .18s linear}
+  .content{position:relative;padding:14px 16px 16px}
+  .qtitle{font-size:20px;font-weight:1100;letter-spacing:.1px;margin:6px 0 12px}
+  .visual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  @media(max-width:760px){.visual{grid-template-columns:1fr}}
+  .vcard{border-radius:var(--r1);border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);box-shadow:var(--shadow2);overflow:hidden;position:relative}
+  .vcardHeader{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.10);display:flex;align-items:center;justify-content:space-between;color:rgba(234,240,255,.86);font-weight:950;font-size:12px}
+  .vcardBody{padding:14px;min-height:200px;display:grid;place-items:center;position:relative}
+  .kitCanvas{width:180px;height:180px;border-radius:12px;border:1px solid rgba(255,255,255,.16);box-shadow:0 25px 70px rgba(0,0,0,.55);animation:float 3s ease-in-out infinite}
+  .crestImg{width:180px;height:180px;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6)) blur(0px);animation:float2 3s ease-in-out infinite;image-rendering:pixelated}
+  @keyframes float{0%,100%{transform:perspective(900px) rotateX(10deg) rotateY(-12deg) translateY(0)}50%{transform:perspective(900px) rotateX(12deg) rotateY(-8deg) translateY(-6px)}}
+  @keyframes float2{0%,100%{transform:perspective(900px) rotateX(10deg) rotateY(12deg) translateY(0)}50%{transform:perspective(900px) rotateX(12deg) rotateY(8deg) translateY(-6px)}}
+  .options{display:grid;gap:10px;margin-top:10px}
+  .opt{position:relative;padding:14px;border-radius:var(--r2);border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.22);cursor:pointer;font-weight:1000;letter-spacing:.1px;transition:transform .14s ease,filter .14s ease,border-color .14s ease;overflow:hidden}
+  .opt::before{content:"";position:absolute;inset:-1px;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.12),transparent 50%);transform:translateX(-140%);transition:transform .6s ease;opacity:.65;pointer-events:none}
+  .opt:hover{transform:translateY(-1px);filter:brightness(1.06);border-color:rgba(255,255,255,.22)}
+  .opt:hover::before{transform:translateX(140%)}
+  .opt.ok{background:rgba(48,255,178,.14);border-color:rgba(48,255,178,.55)}
+  .opt.bad{background:rgba(255,77,109,.14);border-color:rgba(255,77,109,.55)}
+  .opt.dim{opacity:.35;filter:grayscale(1);pointer-events:none}
+  .foot{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:rgba(234,240,255,.86);font-weight:900}
+  .hint{border:1px solid rgba(255,204,74,.35);background:rgba(255,204,74,.10);color:rgba(255,255,255,.92);padding:10px 12px;border-radius:var(--r2);font-weight:1100;cursor:pointer;transition:transform .14s ease,filter .14s ease}
+  .hint:hover{transform:translateY(-1px);filter:brightness(1.05)}
+  .hint[disabled]{opacity:.45;cursor:not-allowed}
+  .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(6,10,20,.86);border:1px solid rgba(255,255,255,.14);padding:10px 12px;border-radius:var(--r2);font-weight:950;display:none;box-shadow:0 18px 55px rgba(0,0,0,.6);backdrop-filter:blur(14px);max-width:calc(100% - 24px)}
+  .toast.show{display:block;animation:pop .18s ease}
+  @keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+  .end{padding:28px 16px 18px;text-align:center}
+  .end h1{margin:0 0 8px;font-size:34px;letter-spacing:-.5px}
+  .end p{margin:0 0 14px;color:var(--muted);font-weight:750}
+  .end .bigPts{font-size:44px;font-weight:1200;letter-spacing:-.6px;background:linear-gradient(90deg,var(--aqua),var(--mint),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;margin:8px 0 18px}
+  .rowEnd{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .statEnd{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  .statBox{padding:12px 16px;border-radius:var(--r2);border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.22);text-align:center}
+  .statBox b{display:block;font-size:22px;font-weight:1100}
+  .statBox small{color:var(--muted);font-size:12px;font-weight:900}
+</style>
+</head>
+<body>
+
+<script src="./db.js"></script>
+<script>
+  const _u = FQ.requireAuth("nivell1.html");
+</script>
+
+<div class="wrap">
+  <div class="hud">
+    <button class="btn" onclick="location.href='./modes.html'">← Modes</button>
+    <div class="hudRight">
+      <div class="chip">❓ <b><span id="qnum">1</span><span class="small">/20</span></b></div>
+      <div class="chip">⏱ <b id="time">15s</b></div>
+      <div class="chip">🏆 <b id="pts">0</b></div>
+    </div>
+  </div>
+
+  <section class="panel" id="game">
+    <div class="topline">
+      <div class="modeTag">
+        <div class="badge">👕</div>
+        <div>
+          <div style="font-size:13px;font-weight:1200;letter-spacing:.22px">NIVELL 1</div>
+          <div style="font-size:12px;color:var(--muted);font-weight:900;margin-top:2px">Kit + Escut del club</div>
+        </div>
+      </div>
+      <div class="meta">
+        <span class="pill">FÀCIL</span>
+        <span class="pill">💡 <span id="hintLeft">2</span></span>
+        <span class="pill">+50 per OK</span>
+      </div>
+    </div>
+
+    <div class="timerWrap"><div class="timer"><div id="bar"></div></div></div>
+
+    <div class="content">
+      <div class="qtitle" id="title">Carregant...</div>
+      <div class="visual">
+        <div class="vcard">
+          <div class="vcardHeader"><span>🎨 Kit del club</span><span style="color:rgba(234,240,255,.70)">COLORS</span></div>
+          <div class="vcardBody"><canvas id="kitCanvas" class="kitCanvas" width="180" height="180"></canvas></div>
+        </div>
+        <div class="vcard">
+          <div class="vcardHeader"><span>🧩 Escut pixelat</span><span style="color:rgba(234,240,255,.70)">PIXEL</span></div>
+          <div class="vcardBody"><img id="crestImg" class="crestImg" alt="Escut" /></div>
+        </div>
+      </div>
+      <div class="options" id="opts"></div>
+      <div class="foot">
+        <button class="hint" id="hintBtn" type="button">💡 Pista (−20)</button>
+        <span style="color:var(--muted);font-weight:850">Tria ràpid. Estil FIFA.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="end" style="display:none">
+    <div class="end">
+      <h1>PARTIT ACABAT ⚽</h1>
+      <p>Punts aconseguits en aquest nivell:</p>
+      <div class="bigPts" id="finalPts">0</div>
+      <div class="statEnd">
+        <div class="statBox"><b id="endOk">0</b><small>Correctes</small></div>
+        <div class="statBox"><b id="endBad">0</b><small>Incorrectes</small></div>
+        <div class="statBox"><b id="endPct">0%</b><small>Encerts</small></div>
+      </div>
+      <div class="rowEnd">
+        <button class="btn" onclick="location.href='./perfil.html'">Perfil</button>
+        <button class="btn" onclick="location.href='./modes.html'">Modes</button>
+        <button class="btn" onclick="location.reload()">Repetir</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TOTAL = 20;
+const TIME_PER_Q = 15;
+const PUNTS_OK = 50;
+const PUNTS_HINT = 20;
+
+let questions = [];
+let queue = [];
+let idx = 0, score = 0, hints = 2, time = 0, ticking = null, locked = false;
+let correctes = 0, incorrectes = 0;
+
+const $ = id => document.getElementById(id);
+const titleEl = $("title"), optsEl = $("opts"), qnumEl = $("qnum");
+const ptsEl = $("pts"), timeEl = $("time"), barEl = $("bar");
+const toast = $("toast"), hintBtn = $("hintBtn"), hintLeft = $("hintLeft");
+const kitCanvas = $("kitCanvas"), crestImg = $("crestImg");
+const kctx = kitCanvas.getContext("2d");
+
+function fmt(n){ return (n||0).toString().replace(/\B(?=(\d{3})+(?!\d))/g,"."); }
+function showToast(msg){
+  toast.textContent = msg; toast.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>toast.classList.remove("show"), 1400);
+}
+
+/* ── dibuixa kit amb colors del club ─────────────────────── */
+function drawKit(kit) {
+  const W = 180, H = 180;
+  kctx.clearRect(0, 0, W, H);
+
+  const c1 = kit.c1 || "#333", c2 = kit.c2 || "#666";
+
+  if (kit.tipus === "stripes-v") {
+    const stripes = 8;
+    for (let i = 0; i < stripes; i++) {
+      kctx.fillStyle = i % 2 === 0 ? c1 : c2;
+      kctx.fillRect(i * (W / stripes), 0, W / stripes, H);
+    }
+  } else if (kit.tipus === "stripes-h") {
+    const stripes = 8;
+    for (let i = 0; i < stripes; i++) {
+      kctx.fillStyle = i % 2 === 0 ? c1 : c2;
+      kctx.fillRect(0, i * (H / stripes), W, H / stripes);
+    }
+  } else {
+    kctx.fillStyle = c1;
+    kctx.fillRect(0, 0, W, H);
+  }
+
+  /* silueta de samarreta */
+  kctx.fillStyle = "rgba(255,255,255,0.08)";
+  kctx.beginPath();
+  kctx.moveTo(55, 30); kctx.lineTo(20, 55); kctx.lineTo(35, 75);
+  kctx.lineTo(55, 65); kctx.lineTo(55, 150); kctx.lineTo(125, 150);
+  kctx.lineTo(125, 65); kctx.lineTo(145, 75); kctx.lineTo(160, 55);
+  kctx.lineTo(125, 30); kctx.quadraticCurveTo(115, 45, 90, 45);
+  kctx.quadraticCurveTo(65, 45, 55, 30);
+  kctx.closePath();
+  kctx.fill();
+
+  /* silueta samarreta visible */
+  kctx.strokeStyle = "rgba(255,255,255,0.35)";
+  kctx.lineWidth = 2;
+  kctx.beginPath();
+  kctx.moveTo(55, 30); kctx.lineTo(20, 55); kctx.lineTo(35, 75);
+  kctx.lineTo(55, 65); kctx.lineTo(55, 150); kctx.lineTo(125, 150);
+  kctx.lineTo(125, 65); kctx.lineTo(145, 75); kctx.lineTo(160, 55);
+  kctx.lineTo(125, 30); kctx.quadraticCurveTo(115, 45, 90, 45);
+  kctx.quadraticCurveTo(65, 45, 55, 30);
+  kctx.closePath();
+  kctx.stroke();
+}
+
+/* ── crest pixelat via CSS filter ───────────────────────── */
+function loadCrest(url) {
+  crestImg.style.filter = "drop-shadow(0 20px 40px rgba(0,0,0,.6)) blur(0px)";
+  crestImg.style.imageRendering = "pixelated";
+  crestImg.crossOrigin = "anonymous";
+  crestImg.src = url;
+  crestImg.onerror = () => {
+    crestImg.src = "";
+    crestImg.alt = "No disponible";
+  };
+}
+
+/* ── baralla aleatòria ───────────────────────────────────── */
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function buildQueue() {
+  queue = shuffle(questions).slice(0, TOTAL);
+}
+
+/* ── render pregunta ─────────────────────────────────────── */
+function render() {
+  locked = false;
+  const q = queue[idx];
+  qnumEl.textContent = idx + 1;
+  ptsEl.textContent = fmt(score);
+  hintLeft.textContent = String(hints);
+  hintBtn.disabled = hints <= 0;
+  hintBtn.textContent = hints > 0 ? `💡 Pista (−${PUNTS_HINT})` : "💡 Sense pistes";
+  titleEl.textContent = q.q;
+
+  drawKit(q.kit || { c1: "#333", c2: "#666", tipus: "solid" });
+  loadCrest(q.imatge);
+
+  optsEl.innerHTML = "";
+  shuffle(q.opcions).forEach(opt => {
+    const div = document.createElement("div");
+    div.className = "opt";
+    div.textContent = opt;
+    div.addEventListener("click", () => choose(div, opt === q.resposta));
+    optsEl.appendChild(div);
+  });
+
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(ticking);
+  time = TIME_PER_Q;
+  timeEl.textContent = `${time}s`;
+  barEl.style.width = "100%";
+  ticking = setInterval(() => {
+    time--;
+    timeEl.textContent = `${time}s`;
+    barEl.style.width = `${(time / TIME_PER_Q) * 100}%`;
+    if (time <= 0) { clearInterval(ticking); showToast("⏱ Temps!"); incorrectes++; next(); }
+  }, 1000);
+}
+
+function choose(el, ok) {
+  if (locked) return;
+  locked = true;
+  clearInterval(ticking);
+  el.classList.add(ok ? "ok" : "bad");
+  if (ok) { score += PUNTS_OK; correctes++; ptsEl.textContent = fmt(score); showToast("+50 ✅"); }
+  else { incorrectes++; showToast("❌ Incorrecte"); }
+  setTimeout(next, 750);
+}
+
+function next() {
+  idx++;
+  if (idx >= TOTAL) finish();
+  else render();
+}
+
+hintBtn.addEventListener("click", () => {
+  if (hints <= 0 || locked) return;
+  hints--;
+  score = Math.max(0, score - PUNTS_HINT);
+  ptsEl.textContent = fmt(score);
+  hintLeft.textContent = String(hints);
+  const q = queue[idx];
+  const wrongEls = [...optsEl.querySelectorAll(".opt")].filter(x => x.textContent !== q.resposta);
+  shuffle(wrongEls).slice(0, 2).forEach(el => el.classList.add("dim"));
+  showToast("Pista aplicada (−20)");
+  if (hints <= 0) hintBtn.disabled = true;
+});
+
+function finish() {
+  $("game").style.display = "none";
+  $("end").style.display = "block";
+  $("finalPts").textContent = fmt(score);
+  $("endOk").textContent = correctes;
+  $("endBad").textContent = incorrectes;
+  const pct = TOTAL > 0 ? Math.round((correctes / TOTAL) * 100) : 0;
+  $("endPct").textContent = pct + "%";
+
+  FQ.addGameResult({ nivell: 1, puntsGuanyats: score, correctes, incorrectes, total: TOTAL });
+}
+
+/* ── carrega preguntes ───────────────────────────────────── */
+fetch("./data/preguntes.json")
+  .then(r => r.json())
+  .then(data => {
+    questions = data.nivell1 || [];
+    if (questions.length < 4) { titleEl.textContent = "Error: no hi ha prou preguntes."; return; }
+    buildQueue();
+    render();
+  })
+  .catch(() => { titleEl.textContent = "Error carregant les preguntes."; });
+</script>
+</body>
+</html>
